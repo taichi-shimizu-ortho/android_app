@@ -9,7 +9,7 @@ export default function Home() {
       <div className="app-grid">
         <a href={`${base}ihc/`} className="app-card">
           <div className="app-icon timer">⏱️</div>
-          <div className="app-title">IHC Timer</div>
+          <div className="app-title">Double IHC</div>
           <div className="app-desc">二重染色プロトコルタイマー</div>
         </a>
         <a href={`${base}dab/`} className="app-card">

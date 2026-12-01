@@ -1,8 +1,8 @@
 {
   "id": "lab-apps-ihc",
-  "name": "IHC Timer",
-  "short_name": "IHC",
-  "description": "IHC Timer App",
+  "name": "Double IHC",
+  "short_name": "Double IHC",
+  "description": "Double IHC 二重染色プロトコルタイマー",
   "start_url": "/ihc/",
   "scope": "/ihc/",
   "display": "standalone",

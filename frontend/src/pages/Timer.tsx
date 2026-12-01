@@ -63,7 +63,7 @@ export default function Timer() {
 
     const showNotification = (stepName: string) => {
         if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification('IHC タイマー完了', {
+            new Notification('Double IHC タイマー完了', {
                 body: `「${stepName}」が終わりました`,
             });
         }
@@ -195,7 +195,7 @@ export default function Timer() {
         <div className="timer-container-wrapper">
             <div className="timer-container">
                 <a href={`${import.meta.env.BASE_URL}home/#/`} className="back-to-home">🏠 ホームへ戻る</a>
-                <h2>IHC 二重染色</h2>
+                <h2>Double IHC</h2>
 
                 {showNotifBanner && (
                     <div className="notifBanner">
