@@ -3,13 +3,19 @@ import Home from './pages/Home';
 import Protocol from './pages/Protocol';
 import Timer from './pages/Timer';
 import IshPalette from './pages/IshPalette';
+import RnaScope from './pages/RnaScope';
+import IhcDab from './pages/IhcDab';
+import IhcFluoro from './pages/IhcFluoro';
 import LogsViewer from './pages/LogsViewer';
 
-// index.html が URL のディレクトリ (/android_app/<app>/) から設定するアプリ名
+// index.html が URL のディレクトリ (/<app>/) から設定するアプリ名
 const APP_START_ROUTES: Record<string, string> = {
   msc: '/protocol',
   ihc: '/timer',
+  dab: '/ihc-dab',
+  fluoro: '/ihc-fluoro',
   ish: '/ish-palette',
+  rnascope: '/rnascope',
 };
 
 function App() {
@@ -22,7 +28,10 @@ function App() {
         <Route path="/" element={startRoute ? <Navigate to={startRoute} replace /> : <Home />} />
         <Route path="/protocol" element={<Protocol />} />
         <Route path="/timer" element={<Timer />} />
+        <Route path="/ihc-dab" element={<IhcDab />} />
+        <Route path="/ihc-fluoro" element={<IhcFluoro />} />
         <Route path="/ish-palette" element={<IshPalette />} />
+        <Route path="/rnascope" element={<RnaScope />} />
         <Route path="/logs" element={<LogsViewer />} />
       </Routes>
     </Router>

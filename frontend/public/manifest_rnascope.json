@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-rnascope",
+  "name": "RNAscope RED",
+  "short_name": "RNAscope",
+  "description": "RNAscope 2.5 HD Assay-Red (FFPE) Timer & Logger",
+  "start_url": "/rnascope/",
+  "scope": "/rnascope/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c62828",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/rnascope/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/rnascope/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

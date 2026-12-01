@@ -2,26 +2,42 @@
 import './Home.css';
 
 export default function Home() {
+  const base = import.meta.env.BASE_URL;
   return (
     <div className="container">
       <h1>📱 Apps</h1>
       <div className="app-grid">
-        <a href="/android_app/ihc/" className="app-card">
+        <a href={`${base}ihc/`} className="app-card">
           <div className="app-icon timer">⏱️</div>
           <div className="app-title">IHC Timer</div>
           <div className="app-desc">二重染色プロトコルタイマー</div>
         </a>
-        <a href="/android_app/ish/" className="app-card">
+        <a href={`${base}dab/`} className="app-card">
+          <div className="app-icon" style={{ color: '#8d4e1f' }}>🟤</div>
+          <div className="app-title">IHC DAB</div>
+          <div className="app-desc">免疫組織化学 (DAB発色)</div>
+        </a>
+        <a href={`${base}fluoro/`} className="app-card">
+          <div className="app-icon" style={{ color: '#00897b' }}>🟢</div>
+          <div className="app-title">IHC 蛍光</div>
+          <div className="app-desc">免疫組織化学 (蛍光染色)</div>
+        </a>
+        <a href={`${base}ish/`} className="app-card">
           <div className="app-icon" style={{ color: '#9c27b0' }}>🧬</div>
           <div className="app-title">ISHpalette Timer</div>
           <div className="app-desc">Short hairpin amplifier</div>
         </a>
-        <a href="/android_app/msc/" className="app-card">
+        <a href={`${base}rnascope/`} className="app-card">
+          <div className="app-icon" style={{ color: '#c62828' }}>🔬</div>
+          <div className="app-title">RNAscope RED</div>
+          <div className="app-desc">2.5 HD Assay-Red (FFPE)</div>
+        </a>
+        <a href={`${base}msc/`} className="app-card">
           <div className="app-icon protocol">🧪</div>
           <div className="app-title">Protocol</div>
           <div className="app-desc">細胞培養プロトコル</div>
         </a>
-        <a href="/android_app/home/#/logs" className="app-card">
+        <a href={`${base}home/#/logs`} className="app-card">
           <div className="app-icon" style={{ color: '#333' }}>📊</div>
           <div className="app-title">Data Logs</div>
           <div className="app-desc">記録・履歴一覧</div>

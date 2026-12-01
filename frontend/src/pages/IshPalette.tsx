@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { addDoc, collection } from 'firebase/firestore';
 
-import { supabase } from '../supabaseClient';
+import { db, isFirebaseConfigured } from '../firebase';
 import './Timer.css'; // Reusing the same CSS for timers
 
 // num はメーカープロトコル (ISHpalette® Short hairpin amplifier) の手順番号。
@@ -327,16 +328,17 @@ export default function IshPalette() {
         }
     };
 
-    const logStepToSupabase = async (dayIdx: number, stepIdx: number) => {
-        if (!isRecording) return;
+    const logStepToFirestore = async (dayIdx: number, stepIdx: number) => {
+        if (!isRecording || !isFirebaseConfigured) return;
         try {
             if (dayIdx >= protocolData.days.length || stepIdx >= protocolData.days[dayIdx].steps.length) return;
             const step = protocolData.days[dayIdx].steps[stepIdx];
             const now = new Date();
             // Estimate started_at based on protocol duration. If it was paused, this is a rough estimate.
             const startedAt = new Date(now.getTime() - (step.time_minutes * 60 * 1000));
-            
-            await supabase.from('timer_logs').insert([{
+
+            await addDoc(collection(db, 'timer_logs'), {
+                created_at: now.toISOString(),
                 protocol_name: protocolData.protocol_name,
                 day_number: dayIdx + 1,
                 step_number: step.num,
@@ -344,9 +346,9 @@ export default function IshPalette() {
                 started_at: startedAt.toISOString(),
                 completed_at: now.toISOString(),
                 notes: ''
-            }]);
+            });
         } catch (e) {
-            console.error("Failed to log to Supabase", e);
+            console.error("Failed to log to Firestore", e);
         }
     };
 
@@ -355,7 +357,7 @@ export default function IshPalette() {
         setIsPaused(false);
         
         // Log current step before moving to next
-        logStepToSupabase(currentDayIndex, currentStepIdx);
+        logStepToFirestore(currentDayIndex, currentStepIdx);
         
         setCurrentStepIdx(prev => {
             const nextIdx = prev + 1;
@@ -395,7 +397,7 @@ export default function IshPalette() {
     return (
         <div className="timer-container-wrapper">
             <div className="timer-container">
-                <a href="/android_app/home/#/" className="back-to-home">🏠 ホームへ戻る</a>
+                <a href={`${import.meta.env.BASE_URL}home/#/`} className="back-to-home">🏠 ホームへ戻る</a>
                 <h2 style={{ color: '#9c27b0', borderBottomColor: '#f3e5f5' }}>ISHpalette® Timer</h2>
 
                 <div className="record-banner" style={{

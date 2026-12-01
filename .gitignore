@@ -17,4 +17,7 @@ wheels/
 
 # Secrets / generated TTS cache
 .env
+.env.local
+frontend/.env.local
+.firebase/
 tools/.tts_cache/

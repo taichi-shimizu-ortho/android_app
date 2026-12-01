@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-dab",
+  "name": "IHC DAB",
+  "short_name": "IHC DAB",
+  "description": "免疫組織化学（パラフィン切片）DAB発色プロトコル",
+  "start_url": "/dab/",
+  "scope": "/dab/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8d4e1f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/dab/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/dab/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { supabase } from '../supabaseClient';
+import { addDoc, collection, getDocs } from 'firebase/firestore';
+import { db, isFirebaseConfigured } from '../firebase';
 
 import './Protocol.css';
 
@@ -54,16 +55,17 @@ export default function Protocol() {
   }, []);
 
   const loadProtocols = async () => {
+    if (!isFirebaseConfigured) {
+      setError('Firebase の環境変数 (VITE_FIREBASE_*) が未設定です');
+      return;
+    }
     try {
-      const { data, error } = await supabase
-        .from('protocols')
-        .select('*')
-        .order('section_number', { ascending: true })
-        .order('step_number', { ascending: true });
+      const snapshot = await getDocs(collection(db, 'protocols'));
+      const data: ProtocolStep[] = snapshot.docs
+        .map(d => ({ id: d.id, ...(d.data() as Omit<ProtocolStep, 'id'>) }))
+        .sort((a, b) => a.section_number - b.section_number || a.step_number - b.step_number);
 
-      if (error) throw error;
-
-      const grouped = (data as ProtocolStep[]).reduce((acc, step) => {
+      const grouped = data.reduce((acc, step) => {
         if (!acc[step.section_number]) {
           acc[step.section_number] = {
             section_number: step.section_number,
@@ -202,16 +204,21 @@ export default function Protocol() {
         mode: 'no-cors'
       });
 
-      const { error } = await supabase.from('experiment_logs').insert({
-        count_1: parseFloat(count1),
-        count_2: parseFloat(count2),
-        counted_value_mean: avgValue,
-        cell_count: cellCountPerMl,
-        notes: notes,
-        dish_size: dishSize + 'mm'
-      });
-
-      if (error) console.warn('Supabase backup failed', error);
+      if (isFirebaseConfigured) {
+        try {
+          await addDoc(collection(db, 'experiment_logs'), {
+            logged_at: new Date().toISOString(),
+            count_1: parseFloat(count1),
+            count_2: parseFloat(count2),
+            counted_value_mean: avgValue,
+            cell_count: cellCountPerMl,
+            notes: notes,
+            dish_size: dishSize + 'mm'
+          });
+        } catch (fsErr) {
+          console.warn('Firestore backup failed', fsErr);
+        }
+      }
 
       alert(`ログを保存しました:\n${(cellCountPerMl / 100000).toFixed(2)} × 10^5 cells/mL\n必要体積: ${volumeUl.toFixed(1)} μL`);
       setHasUnsavedData(false);
@@ -252,7 +259,7 @@ export default function Protocol() {
 
   return (
     <div className="protocol-container">
-      <a href="/android_app/home/#/" className="back-to-home">🏠 ホームへ戻る</a>
+      <a href={`${import.meta.env.BASE_URL}home/#/`} className="back-to-home">🏠 ホームへ戻る</a>
       <div className="navigation-buttons top-nav">
         <button onClick={handlePrev} disabled={currentSectionIndex === 0}>← 前へ</button>
         <button onClick={handleNext} disabled={currentSectionIndex === sections.length - 1}>次へ →</button>

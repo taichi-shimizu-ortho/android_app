@@ -1,19 +1,28 @@
-const CACHE_NAME = 'app-v16';
+const CACHE_NAME = 'app-v18';
 const urlsToCache = [
-  '/android_app/',
-  '/android_app/index.html',
-  '/android_app/home/',
-  '/android_app/msc/',
-  '/android_app/ihc/',
-  '/android_app/ish/',
-  '/android_app/manifest_home.json',
-  '/android_app/manifest_msc.json',
-  '/android_app/manifest_ihc.json',
-  '/android_app/manifest_ish.json',
-  '/android_app/icons/home/icon-192.png',
-  '/android_app/icons/msc/icon-192.png',
-  '/android_app/icons/ihc/icon-192.png',
-  '/android_app/icons/ish/icon-192.png',
+  '/',
+  '/index.html',
+  '/home/',
+  '/msc/',
+  '/ihc/',
+  '/dab/',
+  '/fluoro/',
+  '/ish/',
+  '/rnascope/',
+  '/manifest_home.json',
+  '/manifest_msc.json',
+  '/manifest_ihc.json',
+  '/manifest_dab.json',
+  '/manifest_fluoro.json',
+  '/manifest_ish.json',
+  '/manifest_rnascope.json',
+  '/icons/home/icon-192.png',
+  '/icons/msc/icon-192.png',
+  '/icons/ihc/icon-192.png',
+  '/icons/dab/icon-192.png',
+  '/icons/fluoro/icon-192.png',
+  '/icons/ish/icon-192.png',
+  '/icons/rnascope/icon-192.png',
 ];
 
 self.addEventListener('install', event => {
@@ -48,27 +57,20 @@ self.addEventListener('fetch', event => {
   }
 
   const url = new URL(event.request.url);
-  // 廃止した PWA の URL は、旧版のキャッシュやホームへのフォールバックを使わない。
-  if (url.origin === self.location.origin &&
-      /^\/android_app\/(?:prompter(?:\/|$)|icons\/prompter(?:\/|$)|manifest_prompter\.json$)/.test(url.pathname)) {
-    event.respondWith(fetch(new Request(event.request, { cache: 'no-cache' })));
+
+  // Firebase / Firestore SDK handles its own network & IndexedDB offline cache
+  if (
+    url.hostname.includes('firestore.googleapis.com') ||
+    url.hostname.includes('identitytoolkit.googleapis.com') ||
+    url.hostname.includes('securetoken.googleapis.com')
+  ) {
     return;
   }
 
-  // Network first for Supabase
-  if (event.request.url.includes('supabase.co')) {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
-  // Network first for everything else (to ensure getting the latest Vite assets),
-  // fallback to cache if offline.
   // HTML は毎回サーバーに確認する（ブラウザの HTTP キャッシュで古い版が出ないように）。
   // /assets/ はファイル名にハッシュが付くので HTTP キャッシュのままでよい。
   const revalidate = url.origin === self.location.origin &&
-    !url.pathname.startsWith('/android_app/assets/');
+    !url.pathname.startsWith('/assets/');
   const request = revalidate ? new Request(event.request, { cache: 'no-cache' }) : event.request;
   event.respondWith(
     fetch(request).then(response => {
@@ -85,10 +87,9 @@ self.addEventListener('fetch', event => {
     }).catch(() => {
       return caches.match(event.request).then(response => {
         if (response) return response;
-        // fallback to the app's own index.html if navigating
         if (event.request.mode === 'navigate') {
           const dir = new URL(event.request.url).pathname.replace(/[^/]*$/, '');
-          return caches.match(dir).then(res => res || caches.match('/android_app/home/'));
+          return caches.match(dir).then(res => res || caches.match('/home/'));
         }
       });
     })

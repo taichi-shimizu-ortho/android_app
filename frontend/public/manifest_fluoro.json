@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-fluoro",
+  "name": "IHC 蛍光",
+  "short_name": "IHC 蛍光",
+  "description": "免疫組織化学（パラフィン切片）蛍光染色プロトコル",
+  "start_url": "/fluoro/",
+  "scope": "/fluoro/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00897b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/fluoro/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/fluoro/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

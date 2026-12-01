@@ -1,6 +1,16 @@
 import { useState, useEffect } from 'react';
+import {
+    collection,
+    deleteDoc,
+    doc,
+    getDocs,
+    limit,
+    orderBy,
+    query,
+    updateDoc
+} from 'firebase/firestore';
 
-import { supabase } from '../supabaseClient';
+import { db, isFirebaseConfigured } from '../firebase';
 import './LogsViewer.css';
 
 interface ExperimentLog {
@@ -40,30 +50,30 @@ export default function LogsViewer() {
     }, []);
 
     const fetchLogs = async () => {
+        if (!isFirebaseConfigured) {
+            setLoading(false);
+            return;
+        }
         setLoading(true);
         try {
-            const [mscRes, timerRes] = await Promise.all([
-                supabase.from('experiment_logs').select('*').order('logged_at', { ascending: false }).limit(50),
-                supabase.from('timer_logs').select('*').order('created_at', { ascending: false }).limit(50)
+            const [mscSnap, timerSnap] = await Promise.all([
+                getDocs(query(collection(db, 'experiment_logs'), orderBy('logged_at', 'desc'), limit(50))),
+                getDocs(query(collection(db, 'timer_logs'), orderBy('created_at', 'desc'), limit(50)))
             ]);
-            
-            if (mscRes.error) console.error('Error fetching msc logs:', mscRes.error);
-            if (timerRes.error) console.error('Error fetching timer logs:', timerRes.error);
 
-            if (mscRes.data) setMscLogs(mscRes.data);
-            if (timerRes.data) setTimerLogs(timerRes.data);
+            setMscLogs(mscSnap.docs.map(d => ({ id: d.id, ...(d.data() as Omit<ExperimentLog, 'id'>) })));
+            setTimerLogs(timerSnap.docs.map(d => ({ id: d.id, ...(d.data() as Omit<TimerLog, 'id'>) })));
         } catch (e) {
-            console.error(e);
+            console.error('Error fetching logs from Firestore:', e);
         } finally {
             setLoading(false);
         }
     };
 
-    const deleteLog = async (table: string, id: string) => {
+    const deleteLog = async (collectionName: string, id: string) => {
         if (!window.confirm("この記録を本当に削除しますか？")) return;
         try {
-            const { error } = await supabase.from(table).delete().eq('id', id);
-            if (error) throw error;
+            await deleteDoc(doc(db, collectionName, id));
             fetchLogs();
         } catch (e: any) {
             alert('削除に失敗しました: ' + e.message);
@@ -78,17 +88,16 @@ export default function LogsViewer() {
             const c2 = Number(editingMsc.count_2);
             const mean = (c1 + c2) / 2;
             const cellCount = mean * 10000;
-            
-            const { error } = await supabase.from('experiment_logs').update({
+
+            await updateDoc(doc(db, 'experiment_logs', editingMsc.id), {
                 count_1: c1,
                 count_2: c2,
                 counted_value_mean: mean,
                 cell_count: cellCount,
                 dish_size: editingMsc.dish_size,
                 notes: editingMsc.notes
-            }).eq('id', editingMsc.id);
+            });
 
-            if (error) throw error;
             setEditingMsc(null);
             fetchLogs();
         } catch (e: any) {
@@ -100,13 +109,12 @@ export default function LogsViewer() {
         e.preventDefault();
         if (!editingTimer) return;
         try {
-            const { error } = await supabase.from('timer_logs').update({
+            await updateDoc(doc(db, 'timer_logs', editingTimer.id), {
                 step_name: editingTimer.step_name,
-                started_at: editingTimer.started_at || null,
-                completed_at: editingTimer.completed_at || null
-            }).eq('id', editingTimer.id);
+                started_at: editingTimer.started_at || '',
+                completed_at: editingTimer.completed_at || ''
+            });
 
-            if (error) throw error;
             setEditingTimer(null);
             fetchLogs();
         } catch (e: any) {
@@ -144,7 +152,7 @@ export default function LogsViewer() {
     return (
         <div className="logs-container">
             <header className="logs-header">
-                <a href="/android_app/home/#/" className="back-link">🏠 戻る</a>
+                <a href={`${import.meta.env.BASE_URL}home/#/`} className="back-link">🏠 戻る</a>
                 <h2>データ履歴 (Logs)</h2>
             </header>
 
@@ -199,7 +207,19 @@ export default function LogsViewer() {
                     <div className="logs-list">
                         {timerLogs.length === 0 ? <p className="empty-state">記録がありません</p> : 
                             timerLogs.map(log => (
-                                <div key={log.id} className="log-card timer-card">
+                                <div
+                                    key={log.id}
+                                    className="log-card timer-card"
+                                    style={
+                                        log.protocol_name.startsWith('RNAscope')
+                                            ? { borderLeftColor: '#c62828' }
+                                            : log.protocol_name === 'IHC DAB'
+                                                ? { borderLeftColor: '#8d4e1f' }
+                                                : log.protocol_name === 'IHC 蛍光'
+                                                    ? { borderLeftColor: '#00897b' }
+                                                    : undefined
+                                    }
+                                >
                                     <div className="log-card-header">
                                         <span className="log-date">{formatDate(log.created_at)}</span>
                                         <div className="log-actions">
