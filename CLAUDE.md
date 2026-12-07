@@ -4,112 +4,107 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a multi-app Progressive Web App (PWA) project hosting the lab apps deployed via GitHub Pages:
+A set of lab protocol Progressive Web Apps (PWAs) served from Firebase Hosting (project `protocol-4db98`, https://protocol-4db98.web.app). All apps share one React/Vite bundle; each is served from its own directory with its own manifest so it can be installed as a separate home-screen app on Android/iOS.
 
-- **Timer**: IHC double staining protocol timer with section-based countdown and automatic progression
-- **ISHpalette Timer**: Timer for ISHpalette
-- **Protocol**: Cell culture protocol guide with cell counting/density features, Supabase integration, and Google Forms data submission
-
-All apps are fully offline-capable via Service Workers and installable as PWA home screen apps on iOS/Android.
+| Path | App | Page component |
+|---|---|---|
+| `/home/` | Home menu and Data Logs (`#/logs`) | `Home.tsx`, `LogsViewer.tsx` |
+| `/ihc/` | Double IHC timer | `Timer.tsx` |
+| `/dab/` | IHC DAB timer | `IhcDab.tsx` |
+| `/fluoro/` | IHC Fluoro timer | `IhcFluoro.tsx` |
+| `/ish/` | ISHpalette timer | `IshPalette.tsx` |
+| `/rnascope/` | RNAscope RED timer | `RnaScope.tsx` |
+| `/msc/` | Protocol (cell culture passage, cell counting) | `Protocol.tsx` |
+| `/thaw/` | Cell Thaw (細胞解凍: thawing and seeding, medium prep) | `CellThaw.tsx` |
 
 ## Repository Structure
 
 ```
-frontend/                      # React source and Vite config
-├── src/pages/                 # Home, timers, protocol, and data logs
-└── public/                    # Shared service worker, manifests, and icons
-docs/                          # Generated GitHub Pages deployment root
-├── index.html
-├── home/
-├── ihc/
-├── ish/
-└── msc/
+frontend/                    # React + Vite source (the only source of the apps)
+├── src/App.tsx              # HashRouter; picks the start route from the app directory
+├── src/pages/               # One page per app, plus Home and LogsViewer
+├── src/components/ProtocolTimerPage.tsx  # Shared step timer used by IHC DAB, IHC Fluoro, Cell Thaw
+├── src/firebase.ts          # Firestore client (config from VITE_FIREBASE_* env vars)
+└── public/                  # sw.js, manifest_<app>.json, icons/<app>/
+firebase.json, .firebaserc   # Firebase Hosting (serves frontend/dist) and Firestore config
+firestore.rules              # Firestore security rules (schema-validating, no auth yet)
+tools/thaw-form/             # Apps Script (clasp) that created the Cell Thaw Google Form
+docs/                        # Old GitHub Pages build output; no longer built or deployed
 ```
 
 ## Development Commands
 
-Run `npm ci`, then `npm run build` in `frontend/` to regenerate `docs/`. Use `npm run preview` to serve the build locally. Open `/android_app/` on the preview server and verify offline mode in the browser after the service worker takes control.
+Run these in `frontend/`:
 
-## Architecture & Key Technologies
+- `npm ci`: install dependencies
+- `npm run build`: type-check and build to `frontend/dist/`. The `perAppEntries` plugin in `vite.config.ts` copies `index.html` into each app directory (`APPS` list).
+- `npm run preview`: serve the build locally, then open `/<app>/` (for example `/thaw/`)
+- `npm run lint`: oxlint
 
-The apps share a React bundle and a service worker. Each app has its own directory and PWA manifest.
+The build needs `frontend/.env.local` with the `VITE_FIREBASE_*` values (see `frontend/.env.example`). It is gitignored. In a git worktree, copy it from the main checkout before building. Without it the apps load but Firestore reads and writes are skipped.
 
-### Protocol App: Advanced Features
+Stop a running `vite preview` before `npm ci` on Windows: it locks the rolldown native binary and `npm ci` fails with EPERM.
 
-The Protocol app (`docs/msc/`) is the most complex and includes:
+## Deployment
 
-**Cell Counting & Density**:
-- User inputs cell count in hemocytometer format
-- Calculates cell density (cells/mL) and converts to dish area basis
-- Stores `counted_value_mean` (average from 4 squares × 10^4) and cell count with 3 significant figure display
-- Supabase table: `experiment_logs` (experiment_id, step, counted_value_mean, cell_count, density, volume, dish_size)
+There is no CI. Deploy by hand after merging to `main`:
 
-**External Integrations**:
-- **Supabase**: Stores cell counting results, protocol metadata, and experiment tracking
-- **Google Sheets API**: Records experiment logs with cell counts and calculated density
-- **Google Forms**: Alternative submission mechanism for experiment data
+1. `npm run build` in `frontend/` (with `.env.local` present)
+2. `npx firebase-tools deploy --only hosting --project protocol-4db98` from the repo root
 
-**Data Flow**:
-1. User enters measurement data in Protocol UI (step 6: cell counting)
-2. Data is validated and stored locally (unsaved data protection)
-3. Submitted to both Supabase and Google Sheets/Forms
-4. Density calculated server-side based on dish size (60mm default, user-selectable)
+Pushing to `main` does not deploy anything. Deploy Firestore rules separately (`--only firestore:rules`) only when `firestore.rules` changes.
 
-### Manifest.json Structure
-Each app has PWA manifest specifying:
-- `name` / `short_name`: App display names
-- `start_url`: Entry point for installed app
-- `display`: "fullscreen" or "standalone"
-- `icons`: Paths to 192px and 512px PNG icons
-- `theme_color`: Brand color for UI chrome
+## Architecture
 
-## Recent Development Focus
+### Data storage
 
-Based on recent commits, the Protocol app is actively developed with:
-- Cell counting features (hemocytometer integration)
-- Dish size selection (variable culture dish areas)
-- Supabase backup for experiment logs
-- Google Forms / Sheets integration for data recording
-- Volume tracking and calculations
+- **Firestore** (`src/firebase.ts`). The rules allow only these collections, and each document is checked against a field whitelist:
+  - `protocols`: Protocol app step content (read-only from the app)
+  - `experiment_logs`: Protocol app cell counts
+  - `timer_logs`: completed timer steps from all timer apps, plus Cell Thaw seeding records
+  Writing a new collection or a new field fails until `firestore.rules` is updated and deployed.
+- **Google Forms → Sheets**: apps POST to a form's `formResponse` URL with `mode: 'no-cors'`. The response is opaque, so a successful `fetch` does not prove the row landed; check the linked spreadsheet.
+  - Protocol app: `GOOGLE_FORM_URL` / `FORM_ENTRIES` in `Protocol.tsx`
+  - Cell Thaw: `THAW_FORM_URL` / `THAW_FORM_ENTRIES` in `CellThaw.tsx`. The form "細胞解凍 記録" writes to the spreadsheet "細胞解凍 記録（回答）". To change its questions, edit `tools/thaw-form/Code.js` and `clasp push`, or edit the form directly. Either way, update the entry IDs in `CellThaw.tsx`.
+- Supabase has been removed. Do not add it back.
 
-## Important Notes for Editing
+### Service worker (`public/sw.js`)
 
-### Before Modifying HTML/JS
-- Edit `frontend/` and regenerate `docs/` before publishing
-- Service Workers must be updated when asset paths change
-- PWA manifest paths must match actual file locations
-- Test offline functionality after any asset changes
+Network-first for everything, so a deploy reaches installed apps on their next load. HTML is revalidated with `cache: 'no-cache'`. Hashed `/assets/` files use the HTTP cache. The cache is the offline fallback only. When you add an app directory or manifest, add it to `urlsToCache` and bump `CACHE_NAME`.
 
-### Cell Counting & Calculations (Protocol App)
-- **Default dish size**: 60mm (area ≈ 2827 mm²)
-- **Cell count input**: Hemocytometer reading × 10^4 (average of 4 squares)
-- **Density formula**: (counted_value_mean / dish_area_mm²) × 10^5
-- Significant figures: 3 figures for all displays (e.g., 1.23e+05)
+### Adding an app
 
-### GitHub Pages Deployment
-- Repository is public: `taichi-shimizu-ortho/android_app`
-- Deploy: Push changes to `main`, apps live immediately at:
-  - `https://taichi-shimizu-ortho.github.io/android_app/ihc/`
-  - `https://taichi-shimizu-ortho.github.io/android_app/ish/`
-  - `https://taichi-shimizu-ortho.github.io/android_app/msc/`
+1. Add the page in `src/pages/` and a route in `App.tsx`
+2. Map the directory to the route in `APP_START_ROUTES`
+3. Add the directory to `APPS` in `vite.config.ts`
+4. Add `public/manifest_<app>.json` and `public/icons/<app>/`, and add the directory to `APPS` in the inline script of `index.html` (it picks the manifest by directory)
+5. Add the app to `sw.js`
+6. Add a card in `Home.tsx` and the protocol name to `LogsViewer.tsx`
 
-## Testing Checklist for Key Features
+### Protocol app (`/msc/`): cell counting
 
-### PWA Installation
-- [ ] Add to home screen works on iOS Safari and Android Chrome
-- [ ] Service Worker registers without errors (DevTools → Application)
-- [ ] App works offline after installation
+- Two hemocytometer readings (in ×10^4 cells, mean of 4 squares) are averaged. Cells/mL = mean × 10^5.
+- Required suspension volume (µL) = target cells ÷ cells/mL × 1000. The target is 1.0×10^5 cells for a 60 mm dish (default) and 2.78×10^5 cells for a 100 mm dish.
+- Saves to the Google Form and to `experiment_logs`.
+- Warns about unsaved readings when the user leaves the counting section.
 
-### Protocol App (Cell Counting)
-- [ ] User can enter hemocytometer readings
-- [ ] Dish size selection works and affects density calculation
-- [ ] Cell count and density display with correct significant figures
-- [ ] Supabase sync succeeds (check logs in DevTools console)
-- [ ] Google Sheets/Forms submission completes without errors
-- [ ] Unsaved data protection alerts on navigation
+### Cell Thaw app (`/thaw/`): seeding calculator
 
-### Timers
-- [ ] Section timers count down correctly
-- [ ] Auto-advance to next section at zero
-- [ ] Progress bar updates
-- [ ] Manual NEXT/PREV navigation works
+- The frozen cell count is entered in ×10^4 cells (one 1 mL vial).
+- For human synovial MSCs, the minimum is 10×10^4 cells per 60 mm dish (`MIN_CELLS_PER_DISH_1E4`). The app lists 1 to floor(count / 10) dishes with cells per dish and defaults to the largest number.
+- The chosen dish count rewrites the prep notes and steps 2, 6 and 7 (the pellet is resuspended in 4 mL × dishes).
+- "細胞数を記録" sends the count to the thaw Google Form and to `timer_logs` (step 6).
+- Inputs persist in localStorage (`cellThawSeeding`).
+
+### Conventions
+
+- Cell counts are shown to 3 significant figures.
+- UI text is Japanese.
+
+## Testing Checklist
+
+- [ ] `npm run build` passes
+- [ ] In `npm run preview`, the changed app works at phone width (375 px) with no console errors
+- [ ] Service worker registers. After a reload, the app opens offline.
+- [ ] Record flows: the Firestore entry shows in Data Logs, and the Form row shows in its spreadsheet. Testing writes to production Firestore and Sheets, so delete test entries afterwards.
+- [ ] Timers: countdown, auto-advance at zero, NEXT / step jump, and state restored after a reload
