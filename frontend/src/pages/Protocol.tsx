@@ -117,14 +117,6 @@ export default function Protocol() {
 
     setIsTimerRunning(true);
 
-    if ('wakeLock' in navigator) {
-      try {
-        await (navigator as any).wakeLock.request('screen');
-      } catch (err) {
-        console.warn('Wake Lock failed:', err);
-      }
-    }
-
     timerRef.current = window.setInterval(() => {
       setTimerSeconds(prev => {
         if (prev <= 1) {

@@ -8,6 +8,7 @@ import IhcDab from './pages/IhcDab';
 import IhcFluoro from './pages/IhcFluoro';
 import CellThaw from './pages/CellThaw';
 import LogsViewer from './pages/LogsViewer';
+import { useScreenWakeLock } from './useScreenWakeLock';
 
 // index.html が URL のディレクトリ (/<app>/) から設定するアプリ名
 const APP_START_ROUTES: Record<string, string> = {
@@ -23,6 +24,9 @@ const APP_START_ROUTES: Record<string, string> = {
 function App() {
   const appName = (window as { __APP_NAME__?: string }).__APP_NAME__ ?? 'home';
   const startRoute = APP_START_ROUTES[appName];
+
+  // 実験中に画面が消えないよう、どのアプリでも表示中はスリープを抑制する
+  useScreenWakeLock();
 
   return (
     <Router>

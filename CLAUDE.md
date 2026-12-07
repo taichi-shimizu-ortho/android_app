@@ -72,6 +72,10 @@ Pushing to `main` does not deploy anything. Deploy Firestore rules separately (`
 
 Network-first for everything, so a deploy reaches installed apps on their next load. HTML is revalidated with `cache: 'no-cache'`. Hashed `/assets/` files use the HTTP cache. The cache is the offline fallback only. When you add an app directory or manifest, add it to `urlsToCache` and bump `CACHE_NAME`.
 
+### Screen wake lock
+
+`src/useScreenWakeLock.ts` is called once in `App.tsx`, so every app keeps the screen on while visible. It re-acquires the lock on `visibilitychange` and on tap. Unsupported browsers fall back to normal sleep.
+
 ### Adding an app
 
 1. Add the page in `src/pages/` and a route in `App.tsx`
