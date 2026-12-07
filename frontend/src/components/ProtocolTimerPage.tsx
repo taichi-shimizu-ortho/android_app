@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { addDoc, collection } from 'firebase/firestore';
 
 import { db, isFirebaseConfigured } from '../firebase';
@@ -53,7 +53,7 @@ function formatDurationBadge(seconds: number): string {
     return `${m}分${s}秒`;
 }
 
-export default function ProtocolTimerPage({ config }: { config: ProtocolTimerConfig }) {
+export default function ProtocolTimerPage({ config, extraPanel }: { config: ProtocolTimerConfig; extraPanel?: ReactNode }) {
     const [currentDayIndex, setCurrentDayIndex] = useState(0);
     const [currentStepIdx, setCurrentStepIdx] = useState(0);
     const [remaining, setRemaining] = useState(config.days[0].steps[0].time_seconds);
@@ -115,7 +115,9 @@ export default function ProtocolTimerPage({ config }: { config: ProtocolTimerCon
                 console.error('Failed to parse saved state', e);
             }
         }
-    }, [config]);
+        // Restore only when the protocol itself changes; step text may change with user input (e.g. dish count).
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [config.storage_key]);
 
     useEffect(() => {
         if (isRunning && remaining > 0) {
@@ -437,6 +439,8 @@ export default function ProtocolTimerPage({ config }: { config: ProtocolTimerCon
                         )}
                     </div>
                 )}
+
+                {extraPanel}
 
                 {showNotifBanner && (
                     <div className="notifBanner">
