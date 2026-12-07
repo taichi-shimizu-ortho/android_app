@@ -16,14 +16,15 @@ const MEDIUM_PER_DISH_ML = 4;
 
 const SEEDING_STORAGE_KEY = 'cellThawSeeding';
 
-// 解凍記録用 Google フォーム。フォームを作成したら URL（…/formResponse）と各質問の entry ID を入れる。
-// 未設定（空文字）の間はフォーム送信をスキップし、Firestore の timer_logs にのみ保存する。
-const THAW_FORM_URL = '';
+// 解凍記録用 Google フォーム「細胞解凍 記録」（tools/thaw-form/Code.js で作成）。
+// 回答はスプレッドシート「細胞解凍 記録（回答）」に記録される。
+// 空文字にするとフォーム送信をスキップし、Firestore の timer_logs にのみ保存する。
+const THAW_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc0efgkhFp4mGjVjzJKH2SIcm7Y-pIfNFb-L_hgQ-JfD3xsNw/formResponse';
 const THAW_FORM_ENTRIES = {
-    frozen_cells_1e4: '',   // 凍結細胞数（×10^4 cells / 1 mL バイアル）
-    dish_count: '',         // 播種枚数（φ60mm）
-    cells_per_dish_1e4: '', // 1 枚あたり細胞数（×10^4 cells）
-    notes: ''               // メモ
+    frozen_cells_1e4: 'entry.766165235',    // 凍結細胞数（×10^4 cells / 1 mL バイアル）
+    dish_count: 'entry.651576148',          // 播種枚数（φ60mm）
+    cells_per_dish_1e4: 'entry.2116310186', // 1 枚あたり細胞数（×10^4 cells）
+    notes: 'entry.37162572'                 // メモ
 };
 const isThawFormConfigured = Boolean(THAW_FORM_URL) && Object.values(THAW_FORM_ENTRIES).every(Boolean);
 
