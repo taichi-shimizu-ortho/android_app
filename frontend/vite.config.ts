@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite'
 
 // 各アプリを別ディレクトリ (/<app>/) で配信し、Android で別 PWA として
 // 同時インストールできるようにする。中身は同じ SPA なので index.html をコピーするだけ。
-const APPS = ['home', 'msc', 'ihc', 'dab', 'fluoro', 'ish', 'rnascope']
+const APPS = ['home', 'msc', 'thaw', 'ihc', 'dab', 'fluoro', 'ish', 'rnascope']
 const BASE = process.env.VITE_BASE_PATH ?? '/'
 const OUT_DIR = process.env.VITE_OUT_DIR ?? 'dist'
 

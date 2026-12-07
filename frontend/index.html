@@ -10,7 +10,7 @@
       // クエリ(?app=) やハッシュ(#/) では別アプリとして扱われない。
       (function() {
         const BASE = '%BASE_URL%';
-        const APPS = ['home', 'msc', 'ihc', 'dab', 'fluoro', 'ish', 'rnascope'];
+        const APPS = ['home', 'msc', 'thaw', 'ihc', 'dab', 'fluoro', 'ish', 'rnascope'];
         const match = window.location.pathname.match(/\/([a-z]+)\/(?:index\.html)?$/);
         let appName = match && APPS.includes(match[1]) ? match[1] : null;
 
@@ -20,6 +20,7 @@
           const search = window.location.search;
           let legacy = 'home';
           if (search.includes('app=msc') || hash.includes('protocol')) legacy = 'msc';
+          else if (search.includes('app=thaw') || hash.includes('cell-thaw')) legacy = 'thaw';
           else if (search.includes('app=ihc') || hash.includes('timer')) legacy = 'ihc';
           else if (search.includes('app=dab') || hash.includes('ihc-dab')) legacy = 'dab';
           else if (search.includes('app=fluoro') || hash.includes('ihc-fluoro')) legacy = 'fluoro';

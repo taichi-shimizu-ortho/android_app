@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-thaw",
+  "name": "細胞解凍",
+  "short_name": "細胞解凍",
+  "description": "細胞解凍（立ち上げ）・メディウム作成プロトコル",
+  "start_url": "/thaw/",
+  "scope": "/thaw/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0277bd",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/thaw/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/thaw/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

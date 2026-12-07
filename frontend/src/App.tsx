@@ -6,11 +6,13 @@ import IshPalette from './pages/IshPalette';
 import RnaScope from './pages/RnaScope';
 import IhcDab from './pages/IhcDab';
 import IhcFluoro from './pages/IhcFluoro';
+import CellThaw from './pages/CellThaw';
 import LogsViewer from './pages/LogsViewer';
 
 // index.html が URL のディレクトリ (/<app>/) から設定するアプリ名
 const APP_START_ROUTES: Record<string, string> = {
   msc: '/protocol',
+  thaw: '/cell-thaw',
   ihc: '/timer',
   dab: '/ihc-dab',
   fluoro: '/ihc-fluoro',
@@ -27,6 +29,7 @@ function App() {
       <Routes>
         <Route path="/" element={startRoute ? <Navigate to={startRoute} replace /> : <Home />} />
         <Route path="/protocol" element={<Protocol />} />
+        <Route path="/cell-thaw" element={<CellThaw />} />
         <Route path="/timer" element={<Timer />} />
         <Route path="/ihc-dab" element={<IhcDab />} />
         <Route path="/ihc-fluoro" element={<IhcFluoro />} />

@@ -1,9 +1,10 @@
-const CACHE_NAME = 'app-v19';
+const CACHE_NAME = 'app-v20';
 const urlsToCache = [
   '/',
   '/index.html',
   '/home/',
   '/msc/',
+  '/thaw/',
   '/ihc/',
   '/dab/',
   '/fluoro/',
@@ -11,6 +12,7 @@ const urlsToCache = [
   '/rnascope/',
   '/manifest_home.json',
   '/manifest_msc.json',
+  '/manifest_thaw.json',
   '/manifest_ihc.json',
   '/manifest_dab.json',
   '/manifest_fluoro.json',
@@ -18,6 +20,7 @@ const urlsToCache = [
   '/manifest_rnascope.json',
   '/icons/home/icon-192.png',
   '/icons/msc/icon-192.png',
+  '/icons/thaw/icon-192.png',
   '/icons/ihc/icon-192.png',
   '/icons/dab/icon-192.png',
   '/icons/fluoro/icon-192.png',

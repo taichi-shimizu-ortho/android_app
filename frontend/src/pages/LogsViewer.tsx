@@ -217,7 +217,9 @@ export default function LogsViewer() {
                                                 ? { borderLeftColor: '#8d4e1f' }
                                                 : log.protocol_name === 'IHC 蛍光'
                                                     ? { borderLeftColor: '#00897b' }
-                                                    : undefined
+                                                    : log.protocol_name === '細胞解凍'
+                                                        ? { borderLeftColor: '#0277bd' }
+                                                        : undefined
                                     }
                                 >
                                     <div className="log-card-header">

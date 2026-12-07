@@ -35,7 +35,12 @@ export default function Home() {
         <a href={`${base}msc/`} className="app-card">
           <div className="app-icon protocol">🧪</div>
           <div className="app-title">Protocol</div>
-          <div className="app-desc">細胞培養プロトコル</div>
+          <div className="app-desc">細胞培養（継代）プロトコル</div>
+        </a>
+        <a href={`${base}thaw/`} className="app-card">
+          <div className="app-icon" style={{ color: '#0277bd' }}>❄️</div>
+          <div className="app-title">細胞解凍</div>
+          <div className="app-desc">立ち上げ・メディウム作成</div>
         </a>
         <a href={`${base}home/#/logs`} className="app-card">
           <div className="app-icon" style={{ color: '#333' }}>📊</div>
