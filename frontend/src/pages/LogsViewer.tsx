@@ -219,7 +219,9 @@ export default function LogsViewer() {
                                                     ? { borderLeftColor: '#00897b' }
                                                     : log.protocol_name === '細胞解凍'
                                                         ? { borderLeftColor: '#0277bd' }
-                                                        : undefined
+                                                        : log.protocol_name === '軟骨ペレット'
+                                                            ? { borderLeftColor: '#3949ab' }
+                                                            : undefined
                                     }
                                 >
                                     <div className="log-card-header">
@@ -239,6 +241,7 @@ export default function LogsViewer() {
                                             <span>開始: {formatTimeOnly(log.started_at)}</span>
                                             <span style={{ marginLeft: 10 }}>終了: {formatTimeOnly(log.completed_at)}</span>
                                         </div>
+                                        {log.notes && <div className="log-notes">📝 {log.notes}</div>}
                                     </div>
                                 </div>
                             ))

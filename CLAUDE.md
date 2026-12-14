@@ -16,6 +16,7 @@ A set of lab protocol Progressive Web Apps (PWAs) served from Firebase Hosting (
 | `/rnascope/` | RNAscope RED timer | `RnaScope.tsx` |
 | `/msc/` | Protocol (cell culture passage, cell counting) | `Protocol.tsx` |
 | `/thaw/` | Cell Thaw (細胞解凍: thawing and seeding, medium prep) | `CellThaw.tsx` |
+| `/pellet/` | Chondro Pellet (軟骨ペレット作成: chondrogenic pellet culture) | `ChondroPellet.tsx` |
 
 ## Repository Structure
 

@@ -42,6 +42,11 @@ export default function Home() {
           <div className="app-title">細胞解凍</div>
           <div className="app-desc">立ち上げ・メディウム作成</div>
         </a>
+        <a href={`${base}pellet/`} className="app-card">
+          <div className="app-icon" style={{ color: '#3949ab' }}>🦴</div>
+          <div className="app-title">軟骨ペレット</div>
+          <div className="app-desc">軟骨分化ペレット培養</div>
+        </a>
         <a href={`${base}home/#/logs`} className="app-card">
           <div className="app-icon" style={{ color: '#333' }}>📊</div>
           <div className="app-title">Data Logs</div>

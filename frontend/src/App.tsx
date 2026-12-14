@@ -7,6 +7,7 @@ import RnaScope from './pages/RnaScope';
 import IhcDab from './pages/IhcDab';
 import IhcFluoro from './pages/IhcFluoro';
 import CellThaw from './pages/CellThaw';
+import ChondroPellet from './pages/ChondroPellet';
 import LogsViewer from './pages/LogsViewer';
 import { useScreenWakeLock } from './useScreenWakeLock';
 
@@ -14,6 +15,7 @@ import { useScreenWakeLock } from './useScreenWakeLock';
 const APP_START_ROUTES: Record<string, string> = {
   msc: '/protocol',
   thaw: '/cell-thaw',
+  pellet: '/chondro-pellet',
   ihc: '/timer',
   dab: '/ihc-dab',
   fluoro: '/ihc-fluoro',
@@ -34,6 +36,7 @@ function App() {
         <Route path="/" element={startRoute ? <Navigate to={startRoute} replace /> : <Home />} />
         <Route path="/protocol" element={<Protocol />} />
         <Route path="/cell-thaw" element={<CellThaw />} />
+        <Route path="/chondro-pellet" element={<ChondroPellet />} />
         <Route path="/timer" element={<Timer />} />
         <Route path="/ihc-dab" element={<IhcDab />} />
         <Route path="/ihc-fluoro" element={<IhcFluoro />} />
