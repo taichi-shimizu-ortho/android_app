@@ -17,6 +17,8 @@ A set of lab protocol Progressive Web Apps (PWAs) served from Firebase Hosting (
 | `/msc/` | Protocol (cell culture passage, cell counting) | `Protocol.tsx` |
 | `/thaw/` | Cell Thaw (細胞解凍: thawing and seeding, medium prep) | `CellThaw.tsx` |
 | `/pellet/` | Chondro Pellet (軟骨ペレット作成: chondrogenic pellet culture) | `ChondroPellet.tsx` |
+| `/facs/` | FACS 単色 (single-color MSC flow cytometry calculator & timer, v0.3) | `FlowCytometry.tsx` |
+| `/plan/` | 本日の実験計画 (PC-pushed custom multi-method daily plan runner) | `DailyPlan.tsx` |
 
 ## Repository Structure
 
@@ -62,7 +64,8 @@ Pushing to `main` does not deploy anything. Deploy Firestore rules separately (`
 - **Firestore** (`src/firebase.ts`). The rules allow only these collections, and each document is checked against a field whitelist:
   - `protocols`: Protocol app step content (read-only from the app)
   - `experiment_logs`: Protocol app cell counts
-  - `timer_logs`: completed timer steps from all timer apps, plus Cell Thaw seeding records
+  - `timer_logs`: completed timer steps from all timer apps, plus Cell Thaw / Pellet / FACS / Daily Plan records
+  - `daily_plans`: PC-pushed custom daily experiment plans (`tools/push_plan.mjs`) rendered by `DailyPlan.tsx`
   Writing a new collection or a new field fails until `firestore.rules` is updated and deployed.
 - **Google Forms → Sheets**: apps POST to a form's `formResponse` URL with `mode: 'no-cors'`. The response is opaque, so a successful `fetch` does not prove the row landed; check the linked spreadsheet.
   - Protocol app: `GOOGLE_FORM_URL` / `FORM_ENTRIES` in `Protocol.tsx`

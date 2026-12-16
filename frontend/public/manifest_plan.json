@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-plan",
+  "name": "本日の実験計画",
+  "short_name": "実験計画",
+  "description": "PC で作成したオーダーメイド実験計画を複数手法横断で実行・記録するランナー",
+  "start_url": "/plan/",
+  "scope": "/plan/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00695c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/plan/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/plan/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

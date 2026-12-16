@@ -10,7 +10,7 @@
       // クエリ(?app=) やハッシュ(#/) では別アプリとして扱われない。
       (function() {
         const BASE = '%BASE_URL%';
-        const APPS = ['home', 'msc', 'thaw', 'pellet', 'ihc', 'dab', 'fluoro', 'ish', 'rnascope'];
+        const APPS = ['home', 'msc', 'thaw', 'pellet', 'facs', 'plan', 'ihc', 'dab', 'fluoro', 'ish', 'rnascope'];
         const match = window.location.pathname.match(/\/([a-z]+)\/(?:index\.html)?$/);
         let appName = match && APPS.includes(match[1]) ? match[1] : null;
 
@@ -22,6 +22,8 @@
           if (search.includes('app=msc') || hash.includes('protocol')) legacy = 'msc';
           else if (search.includes('app=thaw') || hash.includes('cell-thaw')) legacy = 'thaw';
           else if (search.includes('app=pellet') || hash.includes('chondro-pellet')) legacy = 'pellet';
+          else if (search.includes('app=facs') || hash.includes('facs')) legacy = 'facs';
+          else if (search.includes('app=plan') || hash.includes('daily-plan')) legacy = 'plan';
           else if (search.includes('app=ihc') || hash.includes('timer')) legacy = 'ihc';
           else if (search.includes('app=dab') || hash.includes('ihc-dab')) legacy = 'dab';
           else if (search.includes('app=fluoro') || hash.includes('ihc-fluoro')) legacy = 'fluoro';

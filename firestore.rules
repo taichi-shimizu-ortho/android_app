@@ -66,6 +66,25 @@ rules_version = '2';
 //   - completed_at: string | null (optional, ISO 8601 or "", <= 64 chars)
 //   - notes: string | null (optional, <= 2000 chars)
 //
+// Collection: daily_plans
+// Document ID: `plan_id` or custom/auto-generated ID (<= 128 chars)
+// Access: Read/create/update/delete by PC push script and React PWA
+// Fields:
+//   - plan_id: string (required, 1..100 chars, immutable on update) - Unique plan key (e.g., "261217_02fossa")
+//   - plan_date: string (required, YYYY-MM-DD, 10 chars) - Planned experiment date
+//   - title: string (required, 1..200 chars) - Plan display title
+//   - summary: string | null (optional, <= 2000 chars) - Plan overview/summary
+//   - donor: string | null (optional, <= 100 chars) - Anonymized donor/lot code (no PII)
+//   - theme_color: string | null (optional, <= 30 chars) - UI accent color token/hex
+//   - theme_bg: string | null (optional, <= 30 chars) - UI background color token/hex
+//   - theme_border: string | null (optional, <= 30 chars) - UI border color token/hex
+//   - status: string (required, 'active' | 'completed' | 'archived') - Plan lifecycle status
+//   - prep_title: string | null (optional, <= 200 chars) - Preparation checklist heading
+//   - prep_notes_json: string | null (optional, <= 20000 chars) - JSON-encoded prep notes array
+//   - days_json: string (required, 2..100000 chars) - JSON-encoded ProtocolTimerDay array
+//   - created_at: string (required, ISO 8601, <= 64 chars, immutable on update)
+//   - updated_at: string (required, ISO 8601, <= 64 chars)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -141,6 +160,11 @@ service cloud.firestore {
       return val is string && val.size() >= 1 && val.size() <= maxLen;
     }
 
+    // Validate bounded string with explicit min and max length
+    function isStringLength(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
     // Validate nullable bounded string (for required keys that may be null in migrated rows)
     function isNullableString(val, maxLen) {
       return val == null || (val is string && val.size() <= maxLen);
@@ -173,6 +197,14 @@ service cloud.firestore {
       return !(field in data) ||
              data[field] == null ||
              isIntInRange(data[field], minVal, maxVal);
+    }
+
+    // Validate calendar date string format (YYYY-MM-DD).
+    // Note: validates format and length bounds (10 chars), not calendar date validity.
+    function isValidCalendarDateString(val) {
+      return val is string &&
+             val.size() == 10 &&
+             val.matches('^\\d{4}-\\d{2}-\\d{2}$');
     }
 
     // Validate ISO 8601 date-time string format (supports JS .toISOString(),
@@ -295,6 +327,49 @@ service cloud.firestore {
              isOptionalNullableString(data, 'notes', 2000);
     }
 
+    function isValidDailyPlan(data) {
+      return hasOnlyAllowedFields(data, [
+               'plan_id',
+               'plan_date',
+               'title',
+               'summary',
+               'donor',
+               'theme_color',
+               'theme_bg',
+               'theme_border',
+               'status',
+               'prep_title',
+               'prep_notes_json',
+               'days_json',
+               'created_at',
+               'updated_at'
+             ]) &&
+             hasRequiredFields(data, [
+               'plan_id',
+               'plan_date',
+               'title',
+               'status',
+               'days_json',
+               'created_at',
+               'updated_at'
+             ]) &&
+             isNonEmptyString(data.plan_id, 100) &&
+             isValidCalendarDateString(data.plan_date) &&
+             isNonEmptyString(data.title, 200) &&
+             isOptionalNullableString(data, 'summary', 2000) &&
+             isOptionalNullableString(data, 'donor', 100) &&
+             isOptionalNullableString(data, 'theme_color', 30) &&
+             isOptionalNullableString(data, 'theme_bg', 30) &&
+             isOptionalNullableString(data, 'theme_border', 30) &&
+             data.status is string &&
+             data.status in ['active', 'completed', 'archived'] &&
+             isOptionalNullableString(data, 'prep_title', 200) &&
+             isOptionalNullableString(data, 'prep_notes_json', 20000) &&
+             isStringLength(data.days_json, 2, 100000) &&
+             isValidIsoDateString(data.created_at) &&
+             isValidIsoDateString(data.updated_at);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -334,6 +409,18 @@ service cloud.firestore {
       allow update: if canAccessLabData() &&
                        areImmutableFieldsUnchanged(request.resource.data, resource.data, ['created_at', 'protocol_name']) &&
                        isValidTimerLog(request.resource.data);
+      allow delete: if canAccessLabData();
+    }
+
+    // Daily experiment plans: pushed from PC script and read/updated by PWA
+    match /daily_plans/{docId} {
+      allow read: if canAccessLabData();
+      allow create: if canAccessLabData() &&
+                       docId.size() <= 128 &&
+                       isValidDailyPlan(request.resource.data);
+      allow update: if canAccessLabData() &&
+                       areImmutableFieldsUnchanged(request.resource.data, resource.data, ['plan_id', 'created_at']) &&
+                       isValidDailyPlan(request.resource.data);
       allow delete: if canAccessLabData();
     }
 

@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-facs",
+  "name": "FACS 単色染色",
+  "short_name": "FACS単色",
+  "description": "ヒト滑膜由来 MSC 単色フローサイトメトリー（CytoFLEX S・補正不要 v0.3）",
+  "start_url": "/facs/",
+  "scope": "/facs/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6a1b9a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/facs/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/facs/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

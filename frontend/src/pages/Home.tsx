@@ -7,6 +7,16 @@ export default function Home() {
     <div className="container">
       <h1>📱 Apps</h1>
       <div className="app-grid">
+        <a href={`${base}plan/`} className="app-card">
+          <div className="app-icon" style={{ color: '#00695c' }}>📅</div>
+          <div className="app-title">本日の実験計画</div>
+          <div className="app-desc">PC連携・複数手法オーダーメイド</div>
+        </a>
+        <a href={`${base}facs/`} className="app-card">
+          <div className="app-icon" style={{ color: '#6a1b9a' }}>🌈</div>
+          <div className="app-title">FACS 単色</div>
+          <div className="app-desc">単色染色計算機・タイマー (v0.3)</div>
+        </a>
         <a href={`${base}ihc/`} className="app-card">
           <div className="app-icon timer">⏱️</div>
           <div className="app-title">Double IHC</div>

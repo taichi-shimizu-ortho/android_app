@@ -1,4 +1,4 @@
-const CACHE_NAME = 'app-v21';
+const CACHE_NAME = 'app-v22';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -6,6 +6,8 @@ const urlsToCache = [
   '/msc/',
   '/thaw/',
   '/pellet/',
+  '/facs/',
+  '/plan/',
   '/ihc/',
   '/dab/',
   '/fluoro/',
@@ -15,6 +17,8 @@ const urlsToCache = [
   '/manifest_msc.json',
   '/manifest_thaw.json',
   '/manifest_pellet.json',
+  '/manifest_facs.json',
+  '/manifest_plan.json',
   '/manifest_ihc.json',
   '/manifest_dab.json',
   '/manifest_fluoro.json',
@@ -24,6 +28,8 @@ const urlsToCache = [
   '/icons/msc/icon-192.png',
   '/icons/thaw/icon-192.png',
   '/icons/pellet/icon-192.png',
+  '/icons/facs/icon-192.png',
+  '/icons/plan/icon-192.png',
   '/icons/ihc/icon-192.png',
   '/icons/dab/icon-192.png',
   '/icons/fluoro/icon-192.png',

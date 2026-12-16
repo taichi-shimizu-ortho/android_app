@@ -8,6 +8,8 @@ import IhcDab from './pages/IhcDab';
 import IhcFluoro from './pages/IhcFluoro';
 import CellThaw from './pages/CellThaw';
 import ChondroPellet from './pages/ChondroPellet';
+import FlowCytometry from './pages/FlowCytometry';
+import DailyPlan from './pages/DailyPlan';
 import LogsViewer from './pages/LogsViewer';
 import { useScreenWakeLock } from './useScreenWakeLock';
 
@@ -16,6 +18,8 @@ const APP_START_ROUTES: Record<string, string> = {
   msc: '/protocol',
   thaw: '/cell-thaw',
   pellet: '/chondro-pellet',
+  facs: '/facs',
+  plan: '/daily-plan',
   ihc: '/timer',
   dab: '/ihc-dab',
   fluoro: '/ihc-fluoro',
@@ -37,6 +41,8 @@ function App() {
         <Route path="/protocol" element={<Protocol />} />
         <Route path="/cell-thaw" element={<CellThaw />} />
         <Route path="/chondro-pellet" element={<ChondroPellet />} />
+        <Route path="/facs" element={<FlowCytometry />} />
+        <Route path="/daily-plan" element={<DailyPlan />} />
         <Route path="/timer" element={<Timer />} />
         <Route path="/ihc-dab" element={<IhcDab />} />
         <Route path="/ihc-fluoro" element={<IhcFluoro />} />

@@ -13,6 +13,9 @@ export interface ProtocolTimerStep {
     optional?: boolean;
     adjustable?: boolean;
     description?: string;
+    protocol_tag?: string;
+    app_link?: string;
+    app_link_label?: string;
 }
 
 export interface ProtocolTimerDay {
@@ -518,6 +521,11 @@ export default function ProtocolTimerPage({ config, extraPanel }: { config: Prot
                                 <div className="step-num">{step.num}</div>
                                 <div style={{ flex: 1 }}>
                                     <div style={{ fontWeight: 'bold', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+                                        {step.protocol_tag && (
+                                            <span style={{ fontSize: '0.72rem', background: config.theme_color, color: '#fff', padding: '1px 7px', borderRadius: 999, fontWeight: 600 }}>
+                                                {step.protocol_tag}
+                                            </span>
+                                        )}
                                         <span>
                                             {step.name}
                                             {durationText ? ` [${durationText}]` : ''}
@@ -545,6 +553,27 @@ export default function ProtocolTimerPage({ config, extraPanel }: { config: Prot
                                     )}
                                     {step.description && (
                                         <div className="note" style={{ color: '#666', marginTop: 4 }}>{step.description}</div>
+                                    )}
+                                    {step.app_link && (
+                                        <div style={{ marginTop: 6 }}>
+                                            <a
+                                                href={step.app_link.startsWith('/') ? `${import.meta.env.BASE_URL}${step.app_link.slice(1)}` : step.app_link}
+                                                onClick={e => e.stopPropagation()}
+                                                style={{
+                                                    display: 'inline-block',
+                                                    fontSize: '0.78rem',
+                                                    fontWeight: 'bold',
+                                                    color: config.theme_color,
+                                                    background: '#fff',
+                                                    border: `1px solid ${config.theme_color}`,
+                                                    borderRadius: 6,
+                                                    padding: '3px 9px',
+                                                    textDecoration: 'none'
+                                                }}
+                                            >
+                                                ↗ {step.app_link_label ?? '関連アプリを開く'}
+                                            </a>
+                                        </div>
                                     )}
                                 </div>
                             </div>

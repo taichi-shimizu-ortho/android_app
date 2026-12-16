@@ -221,7 +221,11 @@ export default function LogsViewer() {
                                                         ? { borderLeftColor: '#0277bd' }
                                                         : log.protocol_name === '軟骨ペレット'
                                                             ? { borderLeftColor: '#3949ab' }
-                                                            : undefined
+                                                            : log.protocol_name === 'FACS単色'
+                                                                ? { borderLeftColor: '#6a1b9a' }
+                                                                : log.protocol_name.startsWith('計画:')
+                                                                    ? { borderLeftColor: '#00695c' }
+                                                                    : undefined
                                     }
                                 >
                                     <div className="log-card-header">
