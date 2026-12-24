@@ -192,9 +192,9 @@ function buildConfig(params: {
                         num: 5,
                         name: 'エッペン分注・遠心・上清吸引',
                         time_seconds: 5 * 60,
-                        reagent: `エッペン ${tubeCount} 本 × 100 µL / 3000 g・5分`,
+                        reagent: `エッペン ${tubeCount} 本 × 100 µL / 300 g・5分`,
                         protocol_tag: '分注',
-                        description: `1.5 mL エッペンチューブ ${tubeCount} 本に懸濁液を 100 µL ずつ分注する${cellsPerTubeNote}。3000 g で 5 分間遠心し、アスピレーターで上清を吸う。`,
+                        description: `1.5 mL エッペンチューブ ${tubeCount} 本に懸濁液を 100 µL ずつ分注する${cellsPerTubeNote}。300 g で 5 分間遠心し、アスピレーターで上清を吸う。`,
                     },
                     {
                         num: 6,
@@ -228,9 +228,9 @@ function buildConfig(params: {
                         name: '遠心・上清吸引・PBS 50 µL 再懸濁',
                         time_seconds: 5 * 60,
                         temp: '遮光',
-                        reagent: `3000 g・5分 → 上清吸引 → PBS 50 µL / 本`,
+                        reagent: `300 g・5分 → 上清吸引 → PBS 50 µL / 本`,
                         protocol_tag: '測定準備',
-                        description: `3000 g で 5 分間遠心し、アスピレーターで上清を吸う。各チューブのペレットを PBS 50 µL に懸濁して測定する。`,
+                        description: `300 g で 5 分間遠心し（必要に応じ遠心前に PBS を加えて洗浄）、アスピレーターで上清を吸う。各チューブのペレットを PBS 50 µL（測定機器に応じて 100–300 µL へ適宜追加）に懸濁して測定する。`,
                     },
                 ],
             },
@@ -529,7 +529,7 @@ export default function FlowCytometry() {
                     ① 回収：トリプシン <strong>500 µL/枚</strong>（37℃ 3分）→ PBS <strong>4 mL × {dishCount} 枚 ({dishCount * 4} mL)</strong> → 1500 rpm・3分
                 </div>
                 <div>
-                    ② 分注：PBS <strong>{formatMl(resuspendMl)} mL</strong> 懸濁 → エッペン <strong>{tubeCount} 本 × 100 µL</strong> → 3000 g・5分・吸引
+                    ② 分注：PBS <strong>{formatMl(resuspendMl)} mL</strong> 懸濁 → エッペン <strong>{tubeCount} 本 × 100 µL</strong> → 300 g・5分・吸引
                 </div>
                 <div style={{ color: THEME_COLOR, fontWeight: 'bold' }}>
                     ③ Fc 1:100：Fc <strong>{fcStockUl.toFixed(1)} µL</strong> ＋ PBS <strong>{fcPbsUl.toFixed(1)} µL</strong>（計 {fcTotalUl} µL）→ 各 <strong>10 µL</strong>（4℃ 15分）
@@ -538,7 +538,7 @@ export default function FlowCytometry() {
                     ④ 抗体 1:100：{antibodyCount} 種それぞれ <strong>1 µL ＋ PBS 99 µL</strong>（100 µL）→ 各 <strong>50 µL</strong>（4℃ 30分）
                 </div>
                 <div>
-                    ⑤ 仕上げ：3000 g・5分 → 上清吸引 → <strong>PBS 50 µL / 本</strong> に懸濁
+                    ⑤ 仕上げ：300 g・5分 → 上清吸引 → <strong>PBS 50 µL / 本</strong> に懸濁
                 </div>
             </div>
 
