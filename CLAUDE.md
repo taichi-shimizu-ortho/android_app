@@ -17,7 +17,7 @@ A set of lab protocol Progressive Web Apps (PWAs) served from Firebase Hosting (
 | `/msc/` | Protocol (cell culture passage, cell counting) | `Protocol.tsx` |
 | `/thaw/` | Cell Thaw (細胞解凍: thawing and seeding, medium prep) | `CellThaw.tsx` |
 | `/pellet/` | Chondro Pellet (軟骨ペレット作成: chondrogenic pellet culture) | `ChondroPellet.tsx` |
-| `/facs/` | FACS 単色 (single-color MSC flow cytometry calculator & timer, v0.3) | `FlowCytometry.tsx` |
+| `/facs/` | FACS 単色 (single-color MSC flow cytometry PBS / 1:100 calculator & timer) | `FlowCytometry.tsx` |
 | `/plan/` | 本日の実験計画 (PC-pushed custom multi-method daily plan runner) | `DailyPlan.tsx` |
 
 ## Repository Structure

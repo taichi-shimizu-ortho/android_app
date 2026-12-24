@@ -2,7 +2,7 @@
   "id": "lab-apps-facs",
   "name": "FACS 単色染色",
   "short_name": "FACS単色",
-  "description": "ヒト滑膜由来 MSC 単色フローサイトメトリー（CytoFLEX S・補正不要 v0.3）",
+  "description": "ヒト滑膜由来 MSC 単色フローサイトメトリー（PBS・1:100 希釈プロトコル）",
   "start_url": "/facs/",
   "scope": "/facs/",
   "display": "standalone",

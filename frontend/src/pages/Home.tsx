@@ -15,7 +15,7 @@ export default function Home() {
         <a href={`${base}facs/`} className="app-card">
           <div className="app-icon" style={{ color: '#6a1b9a' }}>🌈</div>
           <div className="app-title">FACS 単色</div>
-          <div className="app-desc">単色染色計算機・タイマー (v0.3)</div>
+          <div className="app-desc">単色染色・PBS / 1:100 希釈タイマー</div>
         </a>
         <a href={`${base}ihc/`} className="app-card">
           <div className="app-icon timer">⏱️</div>
