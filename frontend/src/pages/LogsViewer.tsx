@@ -219,7 +219,11 @@ export default function LogsViewer() {
                                                     ? { borderLeftColor: '#00897b' }
                                                     : log.protocol_name === '細胞解凍'
                                                         ? { borderLeftColor: '#0277bd' }
-                                                        : log.protocol_name === '軟骨ペレット'
+                                                        : log.protocol_name === '細胞凍結'
+                                                            ? { borderLeftColor: '#00838f' }
+                                                            : log.protocol_name === '組織コラゲナーゼ処理'
+                                                                ? { borderLeftColor: '#d84315' }
+                                                                : log.protocol_name === '軟骨ペレット'
                                                             ? { borderLeftColor: '#3949ab' }
                                                             : log.protocol_name === 'FACS単色'
                                                                 ? { borderLeftColor: '#6a1b9a' }

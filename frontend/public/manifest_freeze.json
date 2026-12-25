@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-freeze",
+  "name": "細胞凍結（緩徐凍結）",
+  "short_name": "細胞凍結",
+  "description": "MSC 細胞回収・カウント・緩徐凍結保存プロトコル（最終 5% DMSO・−80℃ 一晩 → LN2）",
+  "start_url": "/freeze/",
+  "scope": "/freeze/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00838f",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/freeze/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/freeze/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'app-v23';
+const CACHE_NAME = 'app-v24';
 const urlsToCache = [
   '/',
   '/index.html',
   '/home/',
   '/msc/',
+  '/digest/',
   '/thaw/',
+  '/freeze/',
   '/pellet/',
   '/facs/',
   '/plan/',
@@ -15,7 +17,9 @@ const urlsToCache = [
   '/rnascope/',
   '/manifest_home.json',
   '/manifest_msc.json',
+  '/manifest_digest.json',
   '/manifest_thaw.json',
+  '/manifest_freeze.json',
   '/manifest_pellet.json',
   '/manifest_facs.json',
   '/manifest_plan.json',
@@ -26,7 +30,9 @@ const urlsToCache = [
   '/manifest_rnascope.json',
   '/icons/home/icon-192.png',
   '/icons/msc/icon-192.png',
+  '/icons/digest/icon-192.png',
   '/icons/thaw/icon-192.png',
+  '/icons/freeze/icon-192.png',
   '/icons/pellet/icon-192.png',
   '/icons/facs/icon-192.png',
   '/icons/plan/icon-192.png',

@@ -15,7 +15,9 @@ A set of lab protocol Progressive Web Apps (PWAs) served from Firebase Hosting (
 | `/ish/` | ISHpalette timer | `IshPalette.tsx` |
 | `/rnascope/` | RNAscope RED timer | `RnaScope.tsx` |
 | `/msc/` | Protocol (cell culture passage, cell counting) | `Protocol.tsx` |
+| `/digest/` | Tissue Digest (組織コラゲナーゼ処理・初代培養 P0: post-digestion strainer filtration, full seeding) | `TissueDigest.tsx` |
 | `/thaw/` | Cell Thaw (細胞解凍: thawing and seeding, medium prep) | `CellThaw.tsx` |
+| `/freeze/` | Cell Freeze (細胞凍結: harvest, count, 5% final DMSO, slow freeze at -80°C overnight → LN2) | `CellFreeze.tsx` |
 | `/pellet/` | Chondro Pellet (軟骨ペレット作成: chondrogenic pellet culture) | `ChondroPellet.tsx` |
 | `/facs/` | FACS 単色 (single-color MSC flow cytometry PBS / 1:100 calculator & timer) | `FlowCytometry.tsx` |
 | `/plan/` | 本日の実験計画 (PC-pushed custom multi-method daily plan runner) | `DailyPlan.tsx` |

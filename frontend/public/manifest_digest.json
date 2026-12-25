@@ -1,0 +1,26 @@
+{
+  "id": "lab-apps-digest",
+  "name": "組織コラゲナーゼ処理・初代培養",
+  "short_name": "組織消化P0",
+  "description": "滑膜組織のコラゲナーゼ消化・消化後ストレーナー濾過・初代培養（P0）プロトコル",
+  "start_url": "/digest/",
+  "scope": "/digest/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d84315",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/digest/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/digest/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
