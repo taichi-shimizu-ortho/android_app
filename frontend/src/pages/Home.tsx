@@ -47,10 +47,20 @@ export default function Home() {
           <div className="app-title">Protocol</div>
           <div className="app-desc">細胞培養（継代）プロトコル</div>
         </a>
+        <a href={`${base}digest/`} className="app-card">
+          <div className="app-icon" style={{ color: '#d84315' }}>🧫</div>
+          <div className="app-title">組織消化 (P0)</div>
+          <div className="app-desc">コラゲナーゼ処理・初代培養</div>
+        </a>
         <a href={`${base}thaw/`} className="app-card">
           <div className="app-icon" style={{ color: '#0277bd' }}>❄️</div>
           <div className="app-title">細胞解凍</div>
           <div className="app-desc">立ち上げ・メディウム作成</div>
+        </a>
+        <a href={`${base}freeze/`} className="app-card">
+          <div className="app-icon" style={{ color: '#00838f' }}>🧊</div>
+          <div className="app-title">細胞凍結</div>
+          <div className="app-desc">回収・カウント・緩徐凍結保存</div>
         </a>
         <a href={`${base}pellet/`} className="app-card">
           <div className="app-icon" style={{ color: '#3949ab' }}>🦴</div>
