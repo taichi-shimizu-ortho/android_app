@@ -117,9 +117,9 @@ function buildConfig(
                         name: '遠心分離・増殖培地の除去',
                         time_seconds: 5 * 60,
                         temp: '室温',
-                        reagent: '800 g / 5 min',
+                        reagent: '300 g / 5 min',
                         adjustable: true,
-                        description: '回収した細胞懸濁液を遠心し、上清（FBS 含有 α-MEM）を完全に吸引除去する。軟骨分化培地は無血清のため、増殖培地を持ち込まないよう注意する。'
+                        description: '回収した細胞懸濁液を 300 g で 5 分間遠心し、上清（FBS 含有 α-MEM）を完全に吸引除去する。軟骨分化培地は無血清のため、増殖培地を持ち込まないよう注意する。'
                     },
                     {
                         num: 4,
